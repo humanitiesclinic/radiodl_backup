@@ -1,0 +1,625 @@
+{
+  "servers": {
+    "5.199.161.52": {
+      "hostname": "radiodl-20260908to11",
+      "last_backup_at": "2026-12-09T12:22:51.583138+00:00Z",
+      "last_backup_status": "success",
+      "last_error": "rclone copy failed: rclone failed with exit code 7: 2026/12/08 00:28:10 NOTICE: Can't save config \"shell_type\" for on the fly backend \":sftp\"\n2026/12/08 00:28:13 NOTICE: Can't save config \"md5sum_command\" for on the fly backend \":sftp\"\n2026/12/08 00:28:13 NOTICE: Can't save config \"sha1sum_command\" for on the fly backend \":sftp\"\n2026/12/08 00:28:34 INFO  : 938NOWAAC_2026-09-09T21-58-43.aac: Copied (new)\n2026/12/08 00:28:38 INFO  : 938NOWAAC_2026-09-09T22-08-43.aac: Copied (new)\n2026/12/08 00:28:39 INFO  : 938NOWAAC_2026-09-09T22-18-43.aac: Copied (new)\n2026/12/08 00:28:42 INFO  : 938NOWAAC_2026-09-09T22-28-43.aac: Copied (new)\n2026/12/08 00:28:44 INFO  : 938NOWAAC_2026-09-09T22-48-43.aac: Copied (new)\n2026/12/08 00:28:45 INFO  : 938NOWAAC_2026-09-09T22-38-43.aac: Copied (new)\n2026/12/08 00:28:45 INFO  : 938NOWAAC_2026-09-09T22-58-43.aac: Copied (new)\n2026/12/08 00:28:46 INFO  : 938NOWAAC_2026-09-09T23-08-43.aac: Copied (new)\n2026/12/08 00:28:49 INFO  : 938NOWAAC_2026-09-09T23-18-43.aac: Copied (new)\n2026/12/08 00:28:49 INFO  : 938NOWAAC_2026-09-09T23-28-43.aac: Copied (new)\n2026/12/08 00:28:51 INFO  : 938NOWAAC_2026-09-09T23-38-43.aac: Copied (new)\n2026/12/08 00:28:52 INFO  : 938NOWAAC_2026-09-09T23-48-43.aac: Copied (new)\n2026/12/08 00:28:54 INFO  : 938NOWAAC_2026-09-10T00-08-43.aac: Copied (new)\n2026/12/08 00:28:55 INFO  : 938NOWAAC_2026-09-10T00-18-43.aac: Copied (new)\n2026/12/08 00:28:55 INFO  : 938NOWAAC_2026-09-09T23-58-43.aac: Copied (new)\n2026/12/08 00:28:56 INFO  : 938NOWAAC_2026-09-10T00-28-43.aac: Copied (new)\n2026/12/08 00:28:58 INFO  : 938NOWAAC_2026-09-10T00-38-43.aac: Copied (new)\n2026/12/08 00:29:00 INFO  : 938NOWAAC_2026-09-10T00-58-43.aac: Copied (new)\n2026/12/08 00:29:03 INFO  : 938NOWAAC_2026-09-10T01-18-43.aac: Copied (new)\n2026/12/08 00:29:05 INFO  : 938NOWAAC_2026-09-10T01-08-43.aac: Copied (new)\n2026/12/08 00:29:06 INFO  : 938NOWAAC_2026-09-10T01-38-43.aac: Copied (new)\n2026/12/08 00:29:07 INFO  : 938NOWAAC_2026-09-10T01-28-43.aac: Copied (new)\n2026/12/08 00:29:09 INFO  : 938NOWAAC_2026-09-10T01-58-43.aac: Copied (new)\n2026/12/08 00:29:12 INFO  : \nTransferred:   \t  239.238 MiB / 71.402 GiB, 0%, 5.686 MiB/s, ETA 3h33m37s\nChecks:               215 / 215, 100%\nTransferred:           23 / 7358, 0%\nElapsed time:       1m4.5s\nTransferring:\n *             938NOWAAC_2026-09-10T00-48-43.aac: 72% /9.250Mi, 424.296Ki/s, 6s\n *             938NOWAAC_2026-09-10T01-48-43.aac:100% /9.500Mi, 1.574Mi/s, 0s\n *             938NOWAAC_2026-09-10T02-08-43.aac: 54% /9.250Mi, 1.205Mi/s, 3s\n *             938NOWAAC_2026-09-10T02-18-43.aac: 21% /9.250Mi, 1.024Mi/s, 7s\n\n2026/12/08 00:29:12 INFO  : 938NOWAAC_2026-09-10T01-48-43.aac: Copied (new)\n2026/12/08 00:29:14 INFO  : 938NOWAAC_2026-09-10T02-08-43.aac: Copied (new)\n2026/12/08 00:29:14 INFO  : 938NOWAAC_2026-09-10T02-18-43.aac: Copied (new)\n2026/12/08 00:29:17 INFO  : 938NOWAAC_2026-09-10T00-48-43.aac: Copied (new)\n2026/12/08 00:29:17 INFO  : 938NOWAAC_2026-09-10T02-28-43.aac: Copied (new)\n2026/12/08 00:29:20 INFO  : 938NOWAAC_2026-09-10T02-38-43.aac: Copied (new)\n2026/12/08 00:29:23 INFO  : 938NOWAAC_2026-09-10T02-48-43.aac: Copied (new)\n2026/12/08 00:29:26 INFO  : 938NOWAAC_2026-09-10T03-08-43.aac: Copied (new)\n2026/12/08 00:29:27 INFO  : 938NOWAAC_2026-09-10T02-58-43.aac: Copied (new)\n2026/12/08 00:29:29 INFO  : 938NOWAAC_2026-09-10T03-28-43.aac: Copied (new)\n2026/12/08 00:29:29 INFO  : 938NOWAAC_2026-09-10T03-18-43.aac: Copied (new)\n2026/12/08 00:29:34 INFO  : 938NOWAAC_2026-09-10T03-38-43.aac: Copied (new)\n2026/12/08 00:29:35 INFO  : 938NOWAAC_2026-09-10T03-48-43.aac: Copied (new)\n2026/12/08 00:29:35 INFO  : 938NOWAAC_2026-09-10T03-58-43.aac: Copied (new)\n2026/12/08 00:29:36 INFO  : 938NOWAAC_2026-09-10T04-08-43.aac: Copied (new)\n2026/12/08 00:29:40 INFO  : 938NOWAAC_2026-09-10T04-18-43.aac: Copied (new)\n2026/12/08 00:29:41 INFO  : 938NOWAAC_2026-09-10T04-28-43.aac: Copied (new)\n2026/12/08 00:29:43 INFO  : 938NOWAAC_2026-09-10T04-38-43.aac: Copied (new)\n2026/12/08 00:29:43 INFO  : 938NOWAAC_2026-09-10T04-48-43.aac: Copied (new)\n2026/12/08 00:29:47 INFO  : 938NOWAAC_2026-09-10T05-08-43.aac: Copied (new)\n2026/12/08 00:29:49 INFO  : 938NOWAAC_2026-09-10T05-28-43.aac: Copied (new)\n2026/12/08 00:29:52 INFO  : 938NOWAAC_2026-09-10T04-58-43.aac: Copied (new)\n2026/12/08 00:29:53 INFO  : 938NOWAAC_2026-09-10T05-48-43.aac: Copied (new)\n2026/12/08 00:29:54 INFO  : 938NOWAAC_2026-09-10T05-18-43.aac: Copied (new)\n2026/12/08 00:29:58 INFO  : 938NOWAAC_2026-09-10T06-08-43.aac: Copied (new)\n2026/12/08 00:29:59 INFO  : 938NOWAAC_2026-09-10T05-38-43.aac: Copied (new)\n2026/12/08 00:30:03 INFO  : 938NOWAAC_2026-09-10T06-28-43.aac: Copied (new)\n2026/12/08 00:30:03 INFO  : 938NOWAAC_2026-09-10T05-58-43.aac: Copied (new)\n2026/12/08 00:30:05 INFO  : 938NOWAAC_2026-09-10T06-18-43.aac: Copied (new)\n2026/12/08 00:30:07 INFO  : 938NOWAAC_2026-09-10T06-38-43.aac: Copied (new)\n2026/12/08 00:30:08 INFO  : 938NOWAAC_2026-09-10T06-48-43.aac: Copied (new)\n2026/12/08 00:30:08 INFO  : 938NOWAAC_2026-09-10T06-58-43.aac: Copied (new)\n2026/12/08 00:30:09 INFO  : 938NOWAAC_2026-09-10T07-08-43.aac: Copied (new)\n2026/12/08 00:30:12 INFO  : \nTransferred:   \t  549.266 MiB / 71.402 GiB, 1%, 5.726 MiB/s, ETA 3h31m12s\nChecks:               215 / 215, 100%\nTransferred:           56 / 7358, 1%\nElapsed time:       2m4.5s\nTransferring:\n *             938NOWAAC_2026-09-10T07-18-43.aac: 75% /9.250Mi, 1.241Mi/s, 1s\n *             938NOWAAC_2026-09-10T07-28-43.aac: 52% /9.500Mi, 1.553Mi/s, 2s\n *             938NOWAAC_2026-09-10T07-38-43.aac: 83% /9.250Mi, 2.169Mi/s, 0s\n *             938NOWAAC_2026-09-10T07-48-43.aac: 54% /9.250Mi, 1.930Mi/s, 2s\n\n2026/12/08 00:30:13 INFO  : 938NOWAAC_2026-09-10T07-18-43.aac: Copied (new)\n2026/12/08 00:30:14 INFO  : 938NOWAAC_2026-09-10T07-28-43.aac: Copied (new)\n2026/12/08 00:30:14 INFO  : 938NOWAAC_2026-09-10T07-48-43.aac: Copied (new)\n2026/12/08 00:30:14 INFO  : 938NOWAAC_2026-09-10T07-38-43.aac: Copied (new)\n2026/12/08 00:30:17 INFO  : 938NOWAAC_2026-09-10T08-18-43.aac: Copied (new)\n2026/12/08 00:30:19 INFO  : 938NOWAAC_2026-09-10T08-08-43.aac: Copied (new)\n2026/12/08 00:30:21 INFO  : 938NOWAAC_2026-09-10T08-38-43.aac: Copied (new)\n2026/12/08 00:30:24 INFO  : 938NOWAAC_2026-09-10T07-58-43.aac: Copied (new)\n2026/12/08 00:30:24 INFO  : 938NOWAAC_2026-09-10T08-58-43.aac: Copied (new)\n2026/12/08 00:30:27 INFO  : 938NOWAAC_2026-09-10T08-28-43.aac: Copied (new)\n2026/12/08 00:30:29 INFO  : 938NOWAAC_2026-09-10T09-18-43.aac: Copied (new)\n2026/12/08 00:30:30 INFO  : 938NOWAAC_2026-09-10T09-28-43.aac: Copied (new)\n2026/12/08 00:30:32 INFO  : 938NOWAAC_2026-09-10T08-48-43.aac: Copied (new)\n2026/12/08 00:30:35 INFO  : 938NOWAAC_2026-09-10T09-48-43.aac: Copied (new)\n2026/12/08 00:30:38 INFO  : 938NOWAAC_2026-09-10T09-08-43.aac: Copied (new)\n2026/12/08 00:30:39 INFO  : 938NOWAAC_2026-09-10T10-08-43.aac: Copied (new)\n2026/12/08 00:30:43 INFO  : 938NOWAAC_2026-09-10T09-38-43.aac: Copied (new)\n2026/12/08 00:30:45 INFO  : 938NOWAAC_2026-09-10T10-28-43.aac: Copied (new)\n2026/12/08 00:30:45 INFO  : 938NOWAAC_2026-09-10T09-58-43.aac: Copied (new)\n2026/12/08 00:30:47 INFO  : 938NOWAAC_2026-09-10T10-18-43.aac: Copied (new)\n2026/12/08 00:30:47 INFO  : 938NOWAAC_2026-09-10T10-38-43.aac: Copied (new)\n2026/12/08 00:30:50 INFO  : 938NOWAAC_2026-09-10T10-58-44.aac: Copied (new)\n2026/12/08 00:30:53 INFO  : 938NOWAAC_2026-09-10T11-28-44.aac: Copied (new)\n2026/12/08 00:30:55 INFO  : 938NOWAAC_2026-09-10T10-48-44.aac: Copied (new)\n2026/12/08 00:30:56 INFO  : 938NOWAAC_2026-09-10T11-18-44.aac: Copied (new)\n2026/12/08 00:30:59 INFO  : 938NOWAAC_2026-09-10T11-08-44.aac: Copied (new)\n2026/12/08 00:31:02 INFO  : 938NOWAAC_2026-09-10T11-38-44.aac: Copied (new)\n2026/12/08 00:31:05 INFO  : 938NOWAAC_2026-09-10T11-58-44.aac: Copied (new)\n2026/12/08 00:31:05 INFO  : 938NOWAAC_2026-09-10T11-48-44.aac: Copied (new)\n2026/12/08 00:31:07 INFO  : 938NOWAAC_2026-09-10T12-18-44.aac: Copied (new)\n2026/12/08 00:31:08 INFO  : 938NOWAAC_2026-09-10T12-08-44.aac: Copied (new)\n2026/12/08 00:31:10 INFO  : 938NOWAAC_2026-09-10T12-28-44.aac: Copied (new)\n2026/12/08 00:31:11 INFO  : 938NOWAAC_2026-09-10T12-48-44.aac: Copied (new)\n2026/12/08 00:31:11 INFO  : \nTransferred:   \t  849.742 MiB / 71.393 GiB, 1%, 5.192 MiB/s, ETA 3h51m56s\nChecks:               215 / 215, 100%\nTransferred:           89 / 7358, 1%\nElapsed time:       3m4.3s\nTransferring:\n *             938NOWAAC_2026-09-10T12-38-44.aac:100% /9.500Mi, 1.898Mi/s, 0s\n *             938NOWAAC_2026-09-10T12-58-44.aac: 21% /9.250Mi, 510.892Ki/s, 14s\n *             938NOWAAC_2026-09-10T13-08-44.aac: 64% /9.250Mi, 1.735Mi/s, 1s\n *             938NOWAAC_2026-09-10T13-18-44.aac: transferring\n\n2026/12/08 00:31:12 INFO  : 938NOWAAC_2026-09-10T12-38-44.aac: Copied (new)\n2026/12/08 00:31:13 INFO  : 938NOWAAC_2026-09-10T13-08-44.aac: Copied (new)\n2026/12/08 00:31:19 INFO  : 938NOWAAC_2026-09-10T13-38-44.aac: Copied (new)\n2026/12/08 00:31:20 INFO  : 938NOWAAC_2026-09-10T13-28-44.aac: Copied (new)\n2026/12/08 00:31:23 INFO  : 938NOWAAC_2026-09-10T12-58-44.aac: Copied (new)\n2026/12/08 00:31:26 INFO  : 938NOWAAC_2026-09-10T13-18-44.aac: Copied (new)\n2026/12/08 00:31:30 INFO  : 938NOWAAC_2026-09-10T14-18-44.aac: Copied (new)\n2026/12/08 00:31:31 INFO  : 938NOWAAC_2026-09-10T13-48-44.aac: Copied (new)\n2026/12/08 00:31:33 INFO  : 938NOWAAC_2026-09-10T13-58-44.aac: Copied (new)\n2026/12/08 00:31:36 INFO  : 938NOWAAC_2026-09-10T14-38-44.aac: Copied (new)\n2026/12/08 00:31:38 INFO  : 938NOWAAC_2026-09-10T14-08-44.aac: Copied (new)\n2026/12/08 00:31:38 INFO  : 938NOWAAC_2026-09-10T14-48-44.aac: Copied (new)\n2026/12/08 00:31:40 INFO  : 938NOWAAC_2026-09-10T14-28-44.aac: Copied (new)\n2026/12/08 00:31:41 INFO  : 938NOWAAC_2026-09-10T14-58-44.aac: Copied (new)\n2026/12/08 00:31:43 INFO  : 938NOWAAC_2026-09-10T15-08-44.aac: Copied (new)\n2026/12/08 00:31:44 INFO  : 938NOWAAC_2026-09-10T15-18-44.aac: Copied (new)\n2026/12/08 00:31:45 INFO  : 938NOWAAC_2026-09-10T15-28-44.aac: Copied (new)\n2026/12/08 00:31:46 INFO  : 938NOWAAC_2026-09-10T15-38-44.aac: Copied (new)\n2026/12/08 00:31:46 INFO  : 938NOWAAC_2026-09-10T15-48-44.aac: Copied (new)\n2026/12/08 00:31:48 INFO  : 938NOWAAC_2026-09-10T16-08-44.aac: Copied (new)\n2026/12/08 00:31:51 INFO  : 938NOWAAC_2026-09-10T16-28-44.aac: Copied (new)\n2026/12/08 00:31:54 INFO  : 938NOWAAC_2026-09-10T15-58-44.aac: Copied (new)\n2026/12/08 00:31:55 INFO  : 938NOWAAC_2026-09-10T16-48-44.aac: Copied (new)\n2026/12/08 00:32:01 INFO  : 938NOWAAC_2026-09-10T16-18-44.aac: Copied (new)\n2026/12/08 00:32:02 INFO  : 938NOWAAC_2026-09-10T17-08-44.aac: Copied (new)\n2026/12/08 00:32:04 INFO  : 938NOWAAC_2026-09-10T16-38-44.aac: Copied (new)\n2026/12/08 00:32:05 INFO  : 938NOWAAC_2026-09-10T17-18-44.aac: Copied (new)\n2026/12/08 00:32:07 INFO  : 938NOWAAC_2026-09-10T16-58-44.aac: Copied (new)\n2026/12/08 00:32:09 INFO  : 938NOWAAC_2026-09-10T17-38-44.aac: Copied (new)\n2026/12/08 00:32:11 INFO  : 938NOWAAC_2026-09-10T17-58-44.aac: Copied (new)\n2026/12/08 00:32:11 INFO  : \nTransferred:   \t    1.096 GiB / 71.402 GiB, 2%, 4.641 MiB/s, ETA 4h18m32s\nChecks:               215 / 215, 100%\nTransferred:          119 / 7358, 2%\nElapsed time:       4m4.3s\nTransferring:\n *             938NOWAAC_2026-09-10T17-28-44.aac: 81% /9.500Mi, 947.534Ki/s, 1s\n *             938NOWAAC_2026-09-10T17-48-44.aac: 43% /9.250Mi, 408.747Ki/s, 13s\n *             938NOWAAC_2026-09-10T18-08-44.aac:  0% /9.500Mi, 0/s, -\n *             938NOWAAC_2026-09-10T18-18-44.aac:  0% /9.250Mi, 0/s, -\n\n2026/12/08 00:32:15 INFO  : 938NOWAAC_2026-09-10T17-28-44.aac: Copied (new)\n2026/12/08 00:32:16 INFO  : 938NOWAAC_2026-09-10T18-18-44.aac: Copied (new)\n2026/12/08 00:32:18 INFO  : 938NOWAAC_2026-09-10T17-48-44.aac: Copied (new)\n2026/12/08 00:32:23 INFO  : 938NOWAAC_2026-09-10T18-48-44.aac: Copied (new)\n2026/12/08 00:32:24 INFO  : 938NOWAAC_2026-09-10T18-08-44.aac: Copied (new)\n2026/12/08 00:32:24 INFO  : 938NOWAAC_2026-09-10T18-38-44.aac: Copied (new)\n2026/12/08 00:32:26 INFO  : 938NOWAAC_2026-09-10T18-28-44.aac: Copied (new)\n2026/12/08 00:32:28 INFO  : 938NOWAAC_2026-09-10T19-08-44.aac: Copied (new)\n2026/12/08 00:32:30 INFO  : 938NOWAAC_2026-09-10T18-58-44.aac: Copied (new)\n2026/12/08 00:32:30 INFO  : 938NOWAAC_2026-09-10T19-28-44.aac: Copied (new)\n2026/12/08 00:32:34 INFO  : 938NOWAAC_2026-09-10T19-18-44.aac: Copied (new)\n2026/12/08 00:32:36 INFO  : 938NOWAAC_2026-09-10T19-48-44.aac: Copied (new)\n2026/12/08 00:32:39 INFO  : 938NOWAAC_2026-09-10T20-08-44.aac: Copied (new)\n2026/12/08 00:32:40 INFO  : 938NOWAAC_2026-09-10T19-38-44.aac: Copied (new)\n2026/12/08 00:32:42 INFO  : 938NOWAAC_2026-09-10T19-58-44.aac: Copied (new)\n2026/12/08 00:32:47 INFO  : 938NOWAAC_2026-09-10T20-18-44.aac: Copied (new)\n2026/12/08 00:32:47 INFO  : 938NOWAAC_2026-09-10T20-48-44.aac: Copied (new)\n2026/12/08 00:32:47 INFO  : 938NOWAAC_2026-09-10T20-38-44.aac: Copied (new)\n2026/12/08 00:32:48 INFO  : 938NOWAAC_2026-09-10T20-28-44.aac: Copied (new)\n2026/12/08 00:32:52 INFO  : 938NOWAAC_2026-09-10T21-08-44.aac: Copied (new)\n2026/12/08 00:32:53 INFO  : 938NOWAAC_2026-09-10T20-58-44.aac: Copied (new)\n2026/12/08 00:32:54 INFO  : 938NOWAAC_2026-09-10T21-18-44.aac: Copied (new)\n2026/12/08 00:32:56 INFO  : 938NOWAAC_2026-09-10T21-38-44.aac: Copied (new)\n2026/12/08 00:32:57 INFO  : 938NOWAAC_2026-09-10T21-28-44.aac: Copied (new)\n2026/12/08 00:32:58 INFO  : 938NOWAAC_2026-09-10T21-58-44.aac: Copied (new)\n2026/12/08 00:33:02 INFO  : 938NOWAAC_2026-09-10T22-18-44.aac: Copied (new)\n2026/12/08 00:33:07 INFO  : 938NOWAAC_2026-09-10T22-38-44.aac: Copied (new)\n2026/12/08 00:33:07 INFO  : 938NOWAAC_2026-09-10T21-48-44.aac: Copied (new)\n2026/12/08 00:33:11 INFO  : \nTransferred:   \t    1.364 GiB / 71.402 GiB, 2%, 4.260 MiB/s, ETA 4h40m35s\nChecks:               215 / 215, 100%\nTransferred:          147 / 7358, 2%\nElapsed time:       5m4.3s\nTransferring:\n *             938NOWAAC_2026-09-10T22-08-44.aac: 97% /9.250Mi, 629.812Ki/s, 0s\n *             938NOWAAC_2026-09-10T22-28-44.aac: 63% /9.500Mi, 464.911Ki/s, 7s\n *             938NOWAAC_2026-09-10T22-48-44.aac:  0% /9.250Mi, 0/s, -\n *             938NOWAAC_2026-09-10T22-58-44.aac: 94% /9.500Mi, 1.647Mi/s, 0s\n\n2026/12/08 00:33:12 INFO  : 938NOWAAC_2026-09-10T22-58-44.aac: Copied (new)\n2026/12/08 00:33:14 INFO  : 938NOWAAC_2026-09-10T22-08-44.aac: Copied (new)\n2026/12/08 00:33:16 INFO  : 938NOWAAC_2026-09-10T22-28-44.aac: Copied (new)\n2026/12/08 00:33:17 INFO  : 938NOWAAC_2026-09-10T23-08-44.aac: Copied (new)\n2026/12/08 00:33:20 INFO  : 938NOWAAC_2026-09-10T23-28-44.aac: Copied (new)\n2026/12/08 00:33:20 INFO  : 938NOWAAC_2026-09-10T22-48-44.aac: Copied (new)\n2026/12/08 00:33:23 INFO  : 938NOWAAC_2026-09-10T23-48-44.aac: Copied (new)\n2026/12/08 00:33:25 INFO  : 938NOWAAC_2026-09-10T23-18-44.aac: Copied (new)\n2026/12/08 00:33:27 INFO  : 938NOWAAC_2026-09-11T00-08-44.aac: Copied (new)\n2026/12/08 00:33:29 INFO  : 938NOWAAC_2026-09-10T23-38-44.aac: Copied (new)\n2026/12/08 00:33:30 INFO  : 938NOWAAC_2026-09-11T00-28-44.aac: Copied (new)\n2026/12/08 00:33:31 INFO  : 938NOWAAC_2026-09-10T23-58-44.aac: Copied (new)\n2026/12/08 00:33:37 INFO  : 938NOWAAC_2026-09-11T00-48-44.aac: Copied (new)\n2026/12/08 00:33:38 INFO  : 938NOWAAC_2026-09-11T00-18-44.aac: Copied (new)\n2026/12/08 00:33:41 INFO  : 938NOWAAC_2026-09-11T00-58-44.aac: Copied (new)\n2026/12/08 00:33:46 INFO  : 938NOWAAC_2026-09-11T01-08-44.aac: Copied (new)\n2026/12/08 00:33:47 INFO  : 938NOWAAC_2026-09-11T01-18-44.aac: Copied (new)\n2026/12/08 00:33:47 INFO  : 938NOWAAC_2026-09-11T01-28-44.aac: Copied (new)\n2026/12/08 00:33:48 INFO  : 938NOWAAC_2026-09-11T00-38-44.aac: Copied (new)\n2026/12/08 00:33:53 INFO  : 938NOWAAC_2026-09-11T01-38-44.aac: Copied (new)\n2026/12/08 00:33:53 INFO  : 938NOWAAC_2026-09-11T01-48-44.aac: Copied (new)\n2026/12/08 00:33:54 INFO  : 938NOWAAC_2026-09-11T02-08-44.aac: Copied (new)\n2026/12/08 00:33:54 INFO  : 938NOWAAC_2026-09-11T01-58-44.aac: Copied (new)\n2026/12/08 00:33:58 INFO  : 938NOWAAC_2026-09-11T02-18-44.aac: Copied (new)\n2026/12/08 00:33:59 INFO  : 938NOWAAC_2026-09-11T02-38-44.aac: Copied (new)\n2026/12/08 00:34:00 INFO  : 938NOWAAC_2026-09-11T02-28-44.aac: Copied (new)\n2026/12/08 00:34:01 INFO  : 938NOWAAC_2026-09-11T02-48-44.aac: Copied (new)\n2026/12/08 00:34:02 INFO  : 938NOWAAC_2026-09-11T02-58-44.aac: Copied (new)\n2026/12/08 00:34:05 INFO  : 938NOWAAC_2026-09-11T03-18-44.aac: Copied (new)\n2026/12/08 00:34:06 INFO  : 938NOWAAC_2026-09-11T03-38-44.aac: Copied (new)\n2026/12/08 00:34:07 INFO  : 938NOWAAC_2026-09-11T03-08-44.aac: Copied (new)\n2026/12/08 00:34:09 INFO  : 938NOWAAC_2026-09-11T03-28-44.aac: Copied (new)\n2026/12/08 00:34:11 INFO  : 938NOWAAC_2026-09-11T03-58-44.aac: Copied (new)\n2026/12/08 00:34:11 INFO  : \nTransferred:   \t    1.663 GiB / 71.396 GiB, 2%, 5.736 MiB/s, ETA 3h27m29s\nChecks:               215 / 215, 100%\nTransferred:          180 / 7358, 2%\nElapsed time:       6m4.3s\nTransferring:\n *             938NOWAAC_2026-09-11T03-48-44.aac: 66% /9.500Mi, 1.183Mi/s, 2s\n *             938NOWAAC_2026-09-11T04-08-44.aac: 98% /9.250Mi, 2.015Mi/s, 0s\n *             938NOWAAC_2026-09-11T04-18-44.aac: 21% /9.250Mi, 842.612Ki/s, 8s\n *             938NOWAAC_2026-09-11T04-28-44.aac: transferring\n\n2026/12/08 00:34:12 INFO  : 938NOWAAC_2026-09-11T04-08-44.aac: Copied (new)\n2026/12/08 00:34:14 INFO  : 938NOWAAC_2026-09-11T04-18-44.aac: Copied (new)\n2026/12/08 00:34:15 INFO  : 938NOWAAC_2026-09-11T03-48-44.aac: Copied (new)\n2026/12/08 00:34:16 INFO  : 938NOWAAC_2026-09-11T04-38-44.aac: Copied (new)\n2026/12/08 00:34:21 INFO  : 938NOWAAC_2026-09-11T04-28-44.aac: Copied (new)\n2026/12/08 00:34:24 INFO  : 938NOWAAC_2026-09-11T04-58-44.aac: Copied (new)\n2026/12/08 00:34:24 INFO  : 938NOWAAC_2026-09-11T04-48-44.aac: Copied (new)\n2026/12/08 00:34:24 INFO  : 938NOWAAC_2026-09-11T05-08-44.aac: Copied (new)\n2026/12/08 00:34:26 INFO  : 938NOWAAC_2026-09-11T05-18-44.aac: Copied (new)\n2026/12/08 00:34:30 INFO  : 938NOWAAC_2026-09-11T05-38-45.aac: Copied (new)\n2026/12/08 00:34:31 INFO  : 938NOWAAC_2026-09-11T05-58-45.aac: Copied (new)\n2026/12/08 00:34:31 INFO  : 938NOWAAC_2026-09-11T05-28-44.aac: Copied (new)\n2026/12/08 00:34:33 INFO  : 938NOWAAC_2026-09-11T05-48-45.aac: Copied (new)\n2026/12/08 00:34:36 INFO  : 938NOWAAC_2026-09-11T06-18-45.aac: Copied (new)\n2026/12/08 00:34:36 INFO  : 938NOWAAC_2026-09-11T06-28-45.aac: Copied (new)\n2026/12/08 00:34:37 INFO  : 938NOWAAC_2026-09-11T06-08-45.aac: Copied (new)\n2026/12/08 00:34:37 INFO  : 938NOWAAC_2026-09-11T06-38-45.aac: Copied (new)\n2026/12/08 00:34:39 INFO  : 938NOWAAC_2026-09-11T06-58-45.aac: Copied (new)\n2026/12/08 00:34:42 INFO  : 938NOWAAC_2026-09-11T07-18-45.aac: Copied (new)\n2026/12/08 00:34:42 INFO  : 938NOWAAC_2026-09-11T06-48-45.aac: Copied (new)\n2026/12/08 00:34:43 INFO  : 938NOWAAC_2026-09-11T07-08-45.aac: Copied (new)\n2026/12/08 00:34:47 INFO  : 938NOWAAC_2026-09-11T07-38-45.aac: Copied (new)\n2026/12/08 00:34:48 INFO  : 938NOWAAC_2026-09-11T07-28-45.aac: Copied (new)\n2026/12/08 00:34:48 INFO  : 938NOWAAC_2026-09-11T07-58-45.aac: Copied (new)\n2026/12/08 00:34:50 INFO  : 938NOWAAC_2026-09-11T07-48-45.aac: Copied (new)\n2026/12/08 00:34:52 INFO  : 938NOWAAC_2026-09-11T08-18-45.aac: Copied (new)\n2026/12/08 00:34:55 INFO  : 938NOWAAC_2026-09-11T08-08-45.aac: Copied (new)\n2026/12/08 00:34:55 INFO  : 938NOWAAC_2026-09-11T08-38-45.aac: Copied (new)\n2026/12/08 00:34:56 INFO  : 938NOWAAC_2026-09-11T08-28-45.aac: Copied (new)\n2026/12/08 00:34:58 INFO  : 938NOWAAC_2026-09-11T08-48-45.aac: Copied (new)\n2026/12/08 00:35:00 INFO  : 938NOWAAC_2026-09-11T08-58-45.aac: Copied (new)\n2026/12/08 00:35:01 ERROR : 938NOWAAC_2026-09-11T09-28-45.aac: Failed to copy: Cannot upload files, storage cap exceeded. See the Caps & Alerts page to increase your cap. (403 storage_cap_exceeded)\n2026/12/08 00:35:01 ERROR : Cancelling sync due to fatal error: Cannot upload files, storage cap exceeded. See the Caps & Alerts page to increase your cap. (403 storage_cap_exceeded)\n2026/12/08 00:35:01 ERROR : 938NOWAAC_2026-09-11T09-08-45.aac: Failed to copy: context canceled\n2026/12/08 00:35:01 ERROR : 938NOWAAC_2026-09-11T09-18-45.aac: Failed to copy: Post \"https://pod-000-1122-06.backblaze.com/b2api/v1/b2_upload_file/77190daee7fa500cad250414/c002_v0001122_t0051\": context canceled\n2026/12/08 00:35:01 ERROR : 938NOWAAC_2026-09-11T09-38-45.aac: Failed to copy: Post \"https://pod-000-1168-18.backblaze.com/b2api/v1/b2_upload_file/77190daee7fa500cad250414/c002_v0001168_t0035\": context canceled\n2026/12/08 00:35:01 ERROR : Fatal error received - not attempting retries\n2026/12/08 00:35:01 INFO  : \nTransferred:   \t    1.948 GiB / 71.388 GiB, 3%, 5.995 MiB/s, ETA 3h17m41s\nErrors:                 4 (fatal error encountered)\nChecks:               215 / 215, 100%\nTransferred:          211 / 7354, 3%\nElapsed time:      6m54.4s\n\n2026/12/08 00:35:02 Failed to copy with 4 errors: last error was: Cannot upload files, storage cap exceeded. See the Caps & Alerts page to increase your cap. (403 storage_cap_exceeded)\n",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78777953266
+    },
+    "5.199.162.37": {
+      "hostname": "radiodl-20250927-foryes933hitsfest",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 0,
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 246677504,
+      "remote_size_bytes": 78676605263
+    },
+    "5.199.166.10": {
+      "hostname": "radiodl-ny2025-2026",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "5.199.166.100": {
+      "hostname": "radiodl-endof202510",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 78528820829,
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 11999490048,
+      "remote_size_bytes": 0
+    },
+    "5.199.166.102": {
+      "hostname": "radiodl-muday2026",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78527538264
+    },
+    "5.199.166.103": {
+      "hostname": "radiodl-30sanews-20250520",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 7587717216,
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 7588188160,
+      "remote_size_bytes": 7587717216
+    },
+    "5.199.166.111": {
+      "hostname": "radiodl-20250430-2",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16231445130,
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16231445130
+    },
+    "5.199.166.114": {
+      "hostname": "smiling-frog",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "error",
+      "last_error": "No credentials for smiling-frog",
+      "last_size_checked_at": "2026-03-22T04:21:59.307871Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "5.199.166.116": {
+      "hostname": "radiodl-20250430-1",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16482311338,
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16482311338
+    },
+    "5.199.166.141": {
+      "hostname": "radiodl",
+      "last_backup_at": "2026-10-07T11:30:49.132213Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16557284207,
+      "last_size_checked_at": "2026-11-14T23:04:42.809117Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16557284207
+    },
+    "5.199.166.143": {
+      "hostname": "radiodl-20260308-09",
+      "last_backup_at": "2026-12-07T17:38:17.193922Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78502544645
+    },
+    "5.199.166.144": {
+      "hostname": "radiodl-20250531",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_bytes": 16798194983,
+      "last_size_checked_at": "2026-03-17T19:22:05.729339Z",
+      "local_size_bytes": 16805740544,
+      "remote_size_bytes": 16798194983
+    },
+    "5.199.166.146": {
+      "hostname": "radiodl-sa2026",
+      "last_backup_at": "2026-05-02T17:27:11.440970Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99286787699
+    },
+    "5.199.166.147": {
+      "hostname": "radiodl-20260321harirayapuasato23onwards",
+      "last_backup_at": "2026-06-13T02:15:49.053532Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-06-13T21:18:39.598605Z",
+      "local_size_bytes": 78519914496,
+      "remote_size_bytes": 78517642742
+    },
+    "5.199.166.158": {
+      "hostname": "thorough-elk",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16048462703,
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 16049565696,
+      "remote_size_bytes": 16048462703
+    },
+    "5.199.166.17": {
+      "hostname": "radiodl-postsa2026-2plus20260501",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78649377040
+    },
+    "5.199.166.181": {
+      "hostname": "radiodl-20250408",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_bytes": 16492719374,
+      "last_size_checked_at": "2026-04-02T21:03:54.136098Z",
+      "local_size_bytes": 16503443456,
+      "remote_size_bytes": 16492719374
+    },
+    "5.199.166.20": {
+      "hostname": "radiodl-20251006-zhongqiujie2025",
+      "last_backup_at": "2026-12-09T16:48:03.327511+00:00Z",
+      "last_backup_status": "error",
+      "last_error": "rclone copy failed: rclone failed with exit code 1: 2026/12/10 00:37:38 Failed to create file system for \":sftp,host=5.199.166.20,user=root,pass=JQNUhvYY_A2eBVFjnl7pWN325Dluzkg5:/radiodl/\": NewFs: couldn't connect SSH: dial tcp 5.199.166.20:22: i/o timeout\n",
+      "last_size_bytes": 37173331390,
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 37173331390
+    },
+    "5.199.166.201": {
+      "hostname": "radiodl-20251207",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-04-01T14:42:11.155829Z",
+      "local_size_bytes": 16412491776,
+      "remote_size_bytes": 16402671917
+    },
+    "5.199.166.205": {
+      "hostname": "radiodl-20260412-presa2026",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78633615653
+    },
+    "5.199.166.22": {
+      "hostname": "radiodl-30sa-allstations-20250522",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16515603751,
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 8192,
+      "remote_size_bytes": 16515603751
+    },
+    "5.199.166.224": {
+      "hostname": "radiodl-20251209",
+      "last_backup_at": "2026-09-30T14:44:40.475919Z",
+      "last_backup_status": "error",
+      "last_error": "Command '['sshpass', '-p', 'rBeZ6hfy14qgfas', 'ssh', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', 'root@5.199.166.224', 'du -sb /radiodl 2>/dev/null || echo 0']' timed out after 60 seconds",
+      "last_size_checked_at": "2026-04-04T22:28:32.280673Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99307621824
+    },
+    "5.199.166.231": {
+      "hostname": "radiodl-sa2026post1",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78590977546
+    },
+    "5.199.166.235": {
+      "hostname": "radiodl-20260131",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-03-17T19:22:05.729339Z",
+      "local_size_bytes": 37360717824,
+      "remote_size_bytes": 37340815640
+    },
+    "5.199.166.52": {
+      "hostname": "radiodl-20260315-oscars-endofcnymth1",
+      "last_backup_at": "2026-06-09T12:11:46.104577Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_bytes": 16622295984,
+      "last_size_checked_at": "2026-11-14T23:04:42.809117Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "5.199.166.55": {
+      "hostname": "60nd",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_bytes": 37208203287,
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 37208203287
+    },
+    "5.199.166.61": {
+      "hostname": "radiodl-20251130",
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "5.199.166.8": {
+      "hostname": "radiodl-20260109-11plus",
+      "last_backup_at": "2026-04-01T18:22:17.268608Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-04-02T05:18:52.115458Z",
+      "local_size_bytes": 78738767872,
+      "remote_size_bytes": 78736618465
+    },
+    "5.199.166.99": {
+      "hostname": "radiodl-20250511-muday2025",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16480214311,
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16480214311
+    },
+    "5.199.168.224": {
+      "hostname": "radiodl-20260926onwards",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99417337209
+    },
+    "5.199.168.240": {
+      "hostname": "radiodl-nr2026",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99425200815
+    },
+    "5.199.173.45": {
+      "hostname": "radiodl-20260919-ag2026",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99344723256
+    },
+    "84.32.109.157": {
+      "hostname": "radiodl-teachday2026nfirstsunofsep2026",
+      "last_backup_at": "2026-09-30T14:42:17.649055Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-10-02T15:36:05.310611Z",
+      "local_size_bytes": 37202722816,
+      "remote_size_bytes": 37200604146
+    },
+    "84.32.109.85": {
+      "hostname": "radiodl-202607-post933djbds-nfifafinals",
+      "last_size_checked_at": "2026-11-14T23:04:42.809117Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99539260388
+    },
+    "84.32.149.138": {
+      "hostname": "radiodl-nd2026post1",
+      "last_backup_at": "2026-10-06T10:06:09.822647Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 78732472320,
+      "remote_size_bytes": 78728145583
+    },
+    "84.32.149.158": {
+      "hostname": "radiodl-202610-startof20s",
+      "last_backup_at": "2026-11-14T01:59:43.729083Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-11-14T02:57:05.587345Z",
+      "local_size_bytes": 16627585024,
+      "remote_size_bytes": 16625446525
+    },
+    "84.32.22.10": {
+      "hostname": "clever-werewolf",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_bytes": 16543209150,
+      "last_size_checked_at": "2026-04-01T14:42:11.155829Z",
+      "local_size_bytes": 16553689088,
+      "remote_size_bytes": 16543209150
+    },
+    "84.32.22.100": {
+      "hostname": "radiodl-20260115-18-exactmiddleof202601andsundayyes933",
+      "last_backup_at": "2026-06-10T01:39:03.049191Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_checked_at": "2026-11-14T23:04:42.809117Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78901619667
+    },
+    "84.32.22.106": {
+      "hostname": "radiodl-202606-afterhazelleandjameswd",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 98941320913
+    },
+    "84.32.22.114": {
+      "hostname": "radiodl-cn2026-20260216",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99377226878
+    },
+    "84.32.22.13": {
+      "hostname": "radiodl-20251109-foryes933sundays",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16431165745,
+      "last_size_checked_at": "2026-04-01T14:42:11.155829Z",
+      "local_size_bytes": 16441700352,
+      "remote_size_bytes": 16431165745
+    },
+    "84.32.22.130": {
+      "hostname": "radiodl-20260125-yes933sunday",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-03-11T02:44:55.283012Z",
+      "local_size_bytes": 16617820160,
+      "remote_size_bytes": 16609715201
+    },
+    "84.32.22.135": {
+      "hostname": "radiodl-20260228",
+      "last_size_checked_at": "2026-03-27T06:09:35.515298Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 8552
+    },
+    "84.32.22.153": {
+      "hostname": "radiodl-20260213onwards",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78620531131
+    },
+    "84.32.22.154": {
+      "hostname": "radiodl-20260213onwards-2",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "error",
+      "last_error": "No credentials for radiodl-20260213onwards",
+      "last_size_checked_at": "2026-03-22T04:21:59.307871Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "84.32.22.179": {
+      "hostname": "radiodl-20260405-qingming2026andyes933top20",
+      "last_backup_at": "2026-12-09T16:48:03.327511+00:00Z",
+      "last_backup_status": "error",
+      "last_error": "rclone copy failed: rclone failed with exit code 1: 2026/12/10 00:27:13 Failed to create file system for \":sftp,host=84.32.22.179,user=root,pass=M5Y6zWbvkSVJF6cLT2tVneF1My47VKmtv7EEri72pg:/radiodl/\": NewFs: couldn't connect SSH: dial tcp 84.32.22.179:22: i/o timeout\n",
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 8192,
+      "remote_size_bytes": 37143979635
+    },
+    "84.32.22.181": {
+      "hostname": "radiodl-20260207-08-09onwards",
+      "last_backup_at": "2026-12-09T16:48:03.327511+00:00Z",
+      "last_backup_status": "error",
+      "last_error": "rclone copy failed: rclone failed with exit code 1: 2026/12/10 00:48:03 Failed to create file system for \":sftp,host=84.32.22.181,user=root,pass=kdAl_gbw3HQgLVmdjqooUCm7EIl_ljgPUWVivtnpfg:/radiodl/\": NewFs: couldn't connect SSH: dial tcp 84.32.22.181:22: i/o timeout\n",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78500303963
+    },
+    "84.32.22.2": {
+      "hostname": "radiodl-20251224",
+      "last_backup_at": "2026-03-17T12:11:27.294893Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99294401772
+    },
+    "84.32.22.208": {
+      "hostname": "radiodl-20260607-yes933sun",
+      "last_backup_at": "2026-12-06T16:44:43.411359Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_checked_at": "2026-12-06T16:57:49.574559Z",
+      "local_size_bytes": 16370356224,
+      "remote_size_bytes": 16369854318
+    },
+    "84.32.22.23": {
+      "hostname": "radiodl-20260331-hourly",
+      "last_backup_at": "2026-11-15T17:38:59.937197Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-11-14T23:04:42.809117Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 37099153011
+    },
+    "84.32.22.242": {
+      "hostname": "radiodl-20260409",
+      "last_backup_at": "2026-06-06T21:21:13.599776Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16388728435
+    },
+    "84.32.22.254": {
+      "hostname": "radiodl-20260531-0601-andvesakday",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78630523564
+    },
+    "84.32.22.255": {
+      "hostname": "radiodl-15may2026-newpmdayanniv",
+      "last_backup_at": "2026-06-12T23:20:02.172961Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-06-13T20:08:58.800436Z",
+      "local_size_bytes": 16349868032,
+      "remote_size_bytes": 16349406960
+    },
+    "84.32.22.29": {
+      "hostname": "radiodl-20251121-24",
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "84.32.22.31": {
+      "hostname": "radiodl-20250417",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16481000493,
+      "last_size_checked_at": "2025-12-07T13:16:19.588595Z",
+      "local_size_bytes": 16482160640,
+      "remote_size_bytes": 16481000493
+    },
+    "84.32.22.47": {
+      "hostname": "radiodl-yes933sunday-20260524",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16372475758
+    },
+    "84.32.22.53": {
+      "hostname": "radiodl-20260403-wrongly0331-originally20251116-yes933",
+      "last_backup_at": "2026-10-07T10:29:41.514725Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 14141100032,
+      "remote_size_bytes": 14140319347
+    },
+    "84.32.22.55": {
+      "hostname": "radiodl-11jul2025",
+      "last_backup_at": "2026-03-07T10:49:01.556150Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 12",
+      "last_size_bytes": 37284224672,
+      "last_size_checked_at": "2026-04-26T20:46:30.616476Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 37284224672
+    },
+    "84.32.22.57": {
+      "hostname": "radiodl-deepavalilongweekend-20251019",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 37113601425,
+      "last_size_checked_at": "2025-11-19T20:04:36.418339Z",
+      "local_size_bytes": 5052833792,
+      "remote_size_bytes": 37113601425
+    },
+    "84.32.22.59": {
+      "hostname": "radiodl-20260622-mewd2026anniv",
+      "last_backup_at": "2026-11-15T17:38:59.937197Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "84.32.22.64": {
+      "hostname": "radiodl-20251019",
+      "last_backup_at": "2025-11-18T17:17:52.389195Z",
+      "last_backup_status": "error",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_bytes": 16419571284,
+      "last_size_checked_at": "2025-11-19T20:04:36.418339Z",
+      "local_size_bytes": 16449998848,
+      "remote_size_bytes": 16419571284
+    },
+    "84.32.244.219": {
+      "hostname": "radiodl-20260913-15plus",
+      "last_backup_at": "2026-10-04T09:29:29.690766Z",
+      "last_backup_status": "success",
+      "last_error": "rsync failed: rsync failed with exit code 255",
+      "last_size_checked_at": "2026-10-04T09:41:17.483487Z",
+      "local_size_bytes": 78933377024,
+      "remote_size_bytes": 78929012841
+    },
+    "84.32.25.112": {
+      "hostname": "radiodl-20260724-cwg2026",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78695041640
+    },
+    "84.32.51.49": {
+      "hostname": "radiodl-middleofoct2026incsun",
+      "last_backup_at": "2026-11-14T01:59:43.729083Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-11-14T02:57:05.587345Z",
+      "local_size_bytes": 37050028032,
+      "remote_size_bytes": 37046726204
+    },
+    "84.32.53.38": {
+      "hostname": "radiodl-20261031to202611beg",
+      "last_backup_at": "2026-12-03T23:12:39.441805Z",
+      "last_backup_status": "error",
+      "last_error": "Verification failed after 3 attempts for radiodl-20261031to202611beg",
+      "last_size_checked_at": "2026-12-03T12:40:34.114667Z",
+      "local_size_bytes": 48381341696,
+      "remote_size_bytes": 53399810477
+    },
+    "84.32.83.88": {
+      "hostname": "radiodl-202608start",
+      "last_backup_at": "2026-11-12T06:44:18.746176Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-11-13T22:29:58.521038Z",
+      "local_size_bytes": 78670843904,
+      "remote_size_bytes": 78668647509
+    },
+    "84.32.9.1": {
+      "hostname": "radiodl-endaug2026",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99728013180
+    },
+    "84.32.9.33": {
+      "hostname": "radiodl-20260709-12-933djbdsncirclelineopenlast3stations",
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99322578782
+    },
+    "84.32.9.96": {
+      "hostname": "radiodl-nd2026",
+      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99465058818
+    },
+    "88.216.188.30": {
+      "hostname": "radiodl-28062026onwards-startmandarinonly-afterthatall",
+      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 99274020587
+    },
+    "88.216.191.149": {
+      "hostname": "radiodl-20261004onwards",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 36174310907
+    },
+    "88.216.191.174": {
+      "hostname": "radiodl-30mebd2026andsundayafter",
+      "last_size_checked_at": "2026-11-14T22:14:18.467745Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78890151549
+    },
+    "88.216.208.16": {
+      "hostname": "radiodl-sa2026prep-20260224",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 0
+    },
+    "88.216.208.38": {
+      "hostname": "radiodl-20260527-harirayahaji",
+      "last_size_checked_at": "2026-06-20T19:21:14.656404Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16297764718
+    },
+    "88.216.208.4": {
+      "hostname": "radiodl-mubd2026",
+      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 78661597370
+    },
+    "88.216.208.84": {
+      "hostname": "radiodl-20260609",
+      "last_backup_at": "2026-09-30T14:42:46.177298Z",
+      "last_backup_status": "success",
+      "last_size_checked_at": "2026-10-06T10:47:25.221497Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 16317163374
+    }
+  }
+}

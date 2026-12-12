@@ -1,0 +1,46 @@
+ID,Server,IP,Plan,Region,Status,Created,Next Bill,Remote,Downloaded,Completion,Verify,status_overall
+789581,radiodl-ny2025-2026,5.199.166.10,Cloud VPS 6 (Gen 2),Singapore,deployed,2025-12-29,2026-03-29,92.80GB,0.00GB,0.0%,skipped (<90%),in cloud
+817466,radiodl-cn2026-20260216,84.32.22.114,Cloud VPS 6 (Gen 2),Singapore,deployed,2026-02-16,2026-03-16,92.55GB,0.00GB,0.0%,skipped (<90%),in cloud
+778496,radiodl-20251209,5.199.166.224,Cloud VPS 6 (Gen 2),Singapore,deployed,2025-12-08,2026-03-08,92.49GB,0.00GB,0.0%,skipped (<90%),in cloud
+786445,radiodl-20251224,84.32.22.2,Cloud VPS 6 (Gen 2),Singapore,deployed,2025-12-23,2026-03-23,92.48GB,0.00GB,0.0%,skipped (<90%),in cloud
+797267,radiodl-20260115-18-exactmiddleof202601andsundayyes933,84.32.22.100,Cloud VPS 4 (Gen 2),Singapore,deployed,2026-01-15,2026-03-15,73.48GB,0.00GB,0.0%,skipped (<90%),in cloud
+794773,radiodl-20260109-11plus,5.199.166.8,Cloud VPS 4 (Gen 2),Singapore,deployed,2026-01-08,2026-03-08,73.33GB,0.00GB,0.0%,skipped (<90%),in cloud
+815263,radiodl-20260213onwards,84.32.22.153,Cloud VPS 4 (Gen 2),Singapore,deployed,2026-02-13,2026-03-13,73.22GB,0.00GB,0.0%,skipped (<90%),in cloud
+811387,radiodl-20260207-08-09onwards,84.32.22.181,Cloud VPS 4 (Gen 2),Singapore,deployed,2026-02-06,2026-04-06,73.11GB,51.11GB,69.9%,skipped (<90%),in cloud
+807479,radiodl-20260131,5.199.166.235,Cloud VPS 2 (Gen 2),Singapore,deployed,2026-01-31,2026-03-31,34.78GB,0.00GB,0.0%,skipped (<90%),in cloud
+703606,radiodl-11jul2025,84.32.22.55,Cloud VPS 2 (Gen 2),Singapore,deployed,2025-07-10,2026-03-10,34.72GB,0.00GB,0.0%,skipped (<90%),in cloud
+717871,60nd,5.199.166.55,Cloud VPS 2 (Gen 2),Singapore,deployed,2025-08-08,2026-03-08,34.65GB,0.00GB,0.0%,skipped (<90%),in cloud
+746589,radiodl-20251006-zhongqiujie2025,5.199.166.20,Cloud VPS 2 (Gen 2),Singapore,deployed,2025-10-06,2026-04-06,34.62GB,0.00GB,0.0%,skipped (<90%),in cloud
+684103,radiodl-20250531,5.199.166.144,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-05-31,2026-03-31,15.64GB,0.00GB,0.0%,skipped (<90%),in cloud
+658561,radiodl-20250331,5.199.166.52,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-03-30,2026-03-30,15.48GB,0.00GB,0.0%,skipped (<90%),in cloud
+653863,radiodl,5.199.166.141,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-03-18,2026-03-18,15.42GB,13.12GB,85.1%,skipped (<90%),in cloud
+763543,clever-werewolf,84.32.22.10,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-11-12,2026-03-12,15.41GB,15.41GB,100.0%,verified,in cloud
+661630,radiodl-20250408,5.199.166.181,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-04-07,2026-03-07,15.36GB,15.36GB,100.0%,verified,in cloud
+671335,radiodl-20250430-1,5.199.166.116,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-04-30,2026-03-30,15.35GB,0.00GB,0.0%,skipped (<90%),in cloud
+675577,radiodl-20250411-muday2025,5.199.166.99,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-05-10,2026-03-10,15.35GB,15.35GB,100.0%,verified,in cloud
+761320,radiodl-20251109-foryes933sundays,84.32.22.13,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-11-08,2026-03-08,15.30GB,15.30GB,100.0%,verified,in cloud
+777594,radiodl-20251207,5.199.166.201,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-12-06,2026-04-06,15.28GB,0.61GB,4.0%,skipped (<90%),in cloud
+671336,radiodl-20250430-2,5.199.166.111,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-04-30,2026-03-30,15.12GB,0.00GB,0.0%,skipped (<90%),in cloud
+802668,radiodl-20260125-yes933sunday,84.32.22.130,Cloud VPS 1 (Gen 2),Singapore,deployed,2026-01-24,2026-03-24,0.00GB,0.00GB,0.0%,skipped (<90%),in cloud
+815265,radiodl-20260213onwards,84.32.22.154,Cloud VPS 4 (Gen 2),Singapore,deployed,2026-02-13,2026-03-13,0.00GB,0.00GB,0.0%,N/A,in cloud
+766288,radiodl-20251116-yes933,84.32.22.53,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-11-16,2026-03-16,0.00GB,0.00GB,0.0%,N/A,in cloud
+671337,smiling-frog,5.199.166.114,Cloud VPS 1 (Gen 2),Singapore,deployed,2025-04-30,2026-03-30,0.00GB,0.00GB,0.0%,N/A,in cloud
+N/A,(not in cloud),5.199.162.37,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.100,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.103,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.112,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.128,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.134,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.137,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.153,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.158,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.22,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.61,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.65,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),5.199.166.84,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),84.32.22.135,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),84.32.22.29,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),84.32.22.31,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),84.32.22.57,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),84.32.22.64,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud
+N/A,(not in cloud),88.216.208.16,N/A,N/A,N/A,N/A,N/A,0.00GB,0.00GB,0.0%,N/A,not in cloud

@@ -1,0 +1,444 @@
+import os
+import sys
+import json
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from datetime import datetime
+from typing import List, Optional, Dict
+
+import typer
+from rich import print
+from rich.progress import Progress, BarColumn, TimeRemainingColumn, SpinnerColumn
+
+app = typer.Typer(help="Cherry Servers radiodl backup (append-only)")
+
+API_BASE = "https://api.cherryservers.com/v1"
+DEFAULT_PATHS = ["/radiodl"]
+DEFAULT_DEST_GLOB = "/Volumes/*/zzRADIO-DL-fromCherryServers-ONLYCOPY"
+DEFAULT_ACCOUNT = "default"
+DEFAULT_CREDS_FILE = Path(__file__).parent.parent / "server_creds.csv"
+STATUS_FILE = Path(__file__).parent.parent / "backup_status.json"
+
+@dataclass
+class Server:
+    id: int
+    hostname: str
+    ip: str
+
+
+def _read_cherry_token(profile: str = DEFAULT_ACCOUNT) -> Optional[str]:
+    # 1) Environment variable
+    token = os.getenv("CHERRY_AUTH_TOKEN")
+    if token:
+        return token
+
+    # 2) config.txt in working directory
+    cfg_file = Path.cwd() / "config.txt"
+    if cfg_file.exists():
+        cur = None
+        for line in cfg_file.read_text().splitlines():
+            line = line.strip()
+            if line.startswith("[") and line.endswith("]"):
+                cur = line.strip("[]")
+            elif cur == profile and line.lower().startswith("token="):
+                return line.split("=", 1)[1].strip()
+
+    return None
+
+
+def _dest_root() -> Path:
+    # Only accept external volumes; pick first match if any
+    matches = sorted(Path("/Volumes").glob("*/zzRADIO-DL-fromCherryServers-ONLYCOPY"))
+    if matches:
+        return matches[0]
+    # No fallback to home; return an indicative path under /Volumes so caller can error out
+    return Path("/Volumes/zzRADIO-DL-fromCherryServers-ONLYCOPY")
+
+
+def _ensure_dir(p: Path):
+    p.mkdir(parents=True, exist_ok=True)
+
+
+def _load_status() -> Dict:
+    if not STATUS_FILE.exists():
+        return {"servers": {}}
+    try:
+        return json.loads(STATUS_FILE.read_text())
+    except Exception:
+        return {"servers": {}}
+
+
+def _save_status(status: Dict) -> None:
+    STATUS_FILE.write_text(json.dumps(status, indent=2, sort_keys=True))
+
+
+
+def _load_creds(creds_file: Path) -> Dict[str, tuple]:
+    """Load IP -> (user, password) mapping from CSV."""
+    creds = {}
+    if not creds_file.exists():
+        return creds
+    for line in creds_file.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = line.split(',')
+        if len(parts) >= 2:
+            ip = parts[0].strip()
+            user = parts[1].strip() if len(parts) >= 2 else 'root'
+            pw = parts[2].strip() if len(parts) >= 3 else ''
+            creds[ip] = (user, pw)
+    return creds
+
+
+def _update_creds_from_configs(config_dir: Path) -> Dict[str, tuple]:
+    """Parse radiodl_cloud_config*.sh files and extract IP,user,password."""
+    creds = {}
+    if not config_dir.exists():
+        return creds
+    for cfg_file in sorted(config_dir.glob("radiodl_cloud_config*.sh")):
+        ip = user = pw = None
+        for line in cfg_file.read_text().splitlines():
+            if 'SERVER_IP=' in line:
+                ip = line.split('=', 1)[1].strip().strip('"')
+            elif 'SERVER_USER=' in line:
+                user = line.split('=', 1)[1].strip().strip('"')
+            elif 'SERVER_PASSWORD=' in line:
+                pw = line.split('=', 1)[1].strip().strip('"')
+        if ip:
+            creds[ip] = (user or 'root', pw or '')
+    return creds
+
+
+def _merge_update_creds(config_dir: Path, creds_file: Path) -> int:
+    """BWTF + merge existing creds CSV with latest from config files (append-only). Returns total count."""
+    # BWTF
+    if creds_file.exists():
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        backup = creds_file.parent / f"{creds_file.stem}_backup_{ts}{creds_file.suffix}"
+        backup.write_text(creds_file.read_text())
+        print(f"Backed up creds to: {backup}")
+    existing = _load_creds(creds_file)
+    found = _update_creds_from_configs(config_dir)
+    merged = {**existing, **found}
+    with creds_file.open('w') as f:
+        for ip in sorted(merged.keys()):
+            user, pw = merged[ip]
+            f.write(f"{ip},{user},{pw}\n")
+    return len(merged)
+
+def cherry_get(path: str, token: str):
+    import requests
+    r = requests.get(f"{API_BASE}{path}", headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def discover_servers(token: str) -> List[Server]:
+    teams = cherry_get("/teams", token)
+    servers: List[Server] = []
+    for team in teams:
+        tid = team["id"]
+        projects = cherry_get(f"/teams/{tid}/projects", token)
+        for proj in projects:
+            pid = proj["id"]
+            svs = cherry_get(f"/projects/{pid}/servers", token)
+            for s in svs:
+                ip = s.get("ip_addresses", [{}])[0].get("address")
+                if not ip:
+                    continue
+                servers.append(Server(id=s["id"], hostname=s.get("hostname") or s.get("name"), ip=ip))
+    return servers
+
+
+def rsync_copy(src_spec: str, dest_dir: Path, ssh_key: Optional[Path] = None, password: Optional[str] = None, progress: Optional[Progress]=None, task_id=None):
+    """Append-only rsync: never delete; changed files get timestamp-renamed."""
+    _ensure_dir(dest_dir)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_suffix = f"_{ts}"
+    
+    # Build rsync cmd with SSH key or password
+    ssh_opts = []
+    env = os.environ.copy()
+    if password:
+        # Use sshpass for password auth
+        ssh_opts = ["-e", f"sshpass -p '{password}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"]
+    elif ssh_key:
+        ssh_opts = ["-e", f"ssh -i {ssh_key} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"]
+    
+    # Single rsync: copy all; backup changed files with timestamp suffix
+    cmd = [
+        "rsync", "-avz", "--progress",
+        "--backup", f"--suffix={backup_suffix}",
+        "--no-perms", "--no-owner", "--no-group",  # avoid permission issues
+    ] + ssh_opts + [src_spec, str(dest_dir) + "/"]
+    
+    try:
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+        for line in proc.stdout:  # type: ignore
+            if progress and task_id:
+                progress.update(task_id, advance=0)
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"rsync failed with exit code {ret}")
+    except Exception as e:
+        raise RuntimeError(f"rsync failed: {e}")
+
+
+@app.command()
+def update_creds(
+    config_dir: Path = typer.Option(Path.home() / "Documents", help="Directory with radiodl_cloud_config*.sh files"),
+    creds_file: Path = typer.Option(DEFAULT_CREDS_FILE, help="CSV file to update"),
+):
+    """Update server_creds.csv from radiodl_cloud_config*.sh files (append-only)."""
+    total = _merge_update_creds(config_dir, creds_file)
+    print(f"[green]Updated {creds_file} (total {total})[/green]")
+
+
+@app.command(name="summary")
+@app.command(name="check-space")
+def check_space(
+    account: str = typer.Option(DEFAULT_ACCOUNT, help="Cherry account profile"),
+    creds_file: Optional[Path] = typer.Option(DEFAULT_CREDS_FILE, help="CSV file with server credentials"),
+    paths: List[str] = typer.Option(DEFAULT_PATHS, help="Paths to check on servers"),
+):
+    """Check disk space needed per server and total."""
+    token = _read_cherry_token(account)
+    if not token:
+        print("[red]No Cherry token found. Set CHERRY_AUTH_TOKEN or config.txt[/red]")
+        raise typer.Exit(1)
+
+    servers = discover_servers(token)
+    if not servers:
+        print("[yellow]No servers found[/yellow]")
+        raise typer.Exit(0)
+
+    creds_map = _load_creds(creds_file) if creds_file else {}
+    dest_root = _dest_root()
+    
+    print(f"Checking {len(servers)} servers...\n")
+    
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    
+    def check_server(s: Server):
+        if s.ip not in creds_map:
+            return (s.hostname, s.ip, 0, 0, "no credentials")
+        
+        user, password = creds_map[s.ip]
+        if not password:
+            return (s.hostname, s.ip, 0, 0, "no password")
+        
+        # Get remote size
+        remote_size_bytes = 0
+        for p in paths:
+            try:
+                ssh_cmd = ["sshpass", "-p", password, "ssh", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null",
+                           f"{user}@{s.ip}", f"du -sb {p} 2>/dev/null || echo 0"]
+                result = subprocess.run(ssh_cmd, capture_output=True, text=True, timeout=30)
+                if result.returncode == 0 and result.stdout.strip():
+                    parts = result.stdout.strip().split()
+                    if parts:
+                        remote_size_bytes += int(parts[0])
+            except Exception as e:
+                return (s.hostname, s.ip, 0, 0, str(e))
+        
+        # Get local downloaded size
+        local_size_bytes = 0
+        local_path = dest_root / s.hostname
+        if local_path.exists():
+            try:
+                result = subprocess.run(["du", "-sb", str(local_path)], capture_output=True, text=True, timeout=30)
+                if result.returncode == 0 and result.stdout.strip():
+                    parts = result.stdout.strip().split()
+                    if parts:
+                        local_size_bytes = int(parts[0])
+            except Exception:
+                pass
+        
+        return (s.hostname, s.ip, remote_size_bytes, local_size_bytes, None)
+    
+    results = []  # (hostname, ip, remote_size_bytes, local_size_bytes)
+    progress = Progress(SpinnerColumn(), "[progress.description]{task.description}", BarColumn(), TimeRemainingColumn())
+    
+    with progress:
+        task = progress.add_task("Checking servers", total=len(servers))
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futs = {ex.submit(check_server, s): s for s in servers}
+            for fut in as_completed(futs):
+                hostname, ip, remote_size_bytes, local_size_bytes, err = fut.result()
+                if err:
+                    print(f"[yellow]Skipped {hostname} ({ip}): {err}[/yellow]")
+                else:
+                    results.append((hostname, ip, remote_size_bytes, local_size_bytes))
+                progress.advance(task)
+    
+    total_remote_bytes = sum(r[2] for r in results)
+    total_local_bytes = sum(r[3] for r in results)
+    
+    # Persist size info into status file
+    status = _load_status()
+    status_servers = status.get("servers", {})
+    now = datetime.utcnow().isoformat() + "Z"
+    for hostname, ip, remote_size_bytes, local_size_bytes in results:
+        entry = status_servers.get(ip, {})
+        entry["hostname"] = hostname
+        entry["remote_size_bytes"] = int(remote_size_bytes)
+        entry["local_size_bytes"] = int(local_size_bytes)
+        entry["last_size_checked_at"] = now
+        status_servers[ip] = entry
+    status["servers"] = status_servers
+    _save_status(status)
+    
+    # Summary table showing all servers and creds
+    status_servers = status.get("servers", {})
+    
+    print(f"\n{'Server':<45} {'IP':<18} {'Remote':<12} {'Downloaded':<12} {'Completion':<12}")
+    print("=" * 105)
+    
+    # Servers in cloud with creds + size
+    for hostname, ip, remote_bytes, local_bytes in sorted(results, key=lambda x: x[2], reverse=True):
+        remote_gb = remote_bytes / (1024**3)
+        local_gb = local_bytes / (1024**3)
+        completion_pct = (local_bytes / remote_bytes * 100) if remote_bytes > 0 else 0
+        print(f"{hostname:<45} {ip:<18} {remote_gb:>10.2f}GB {local_gb:>10.2f}GB {completion_pct:>10.1f}%")
+    
+    # Servers in cloud without creds
+    for s in servers:
+        if s.ip not in creds_map or not creds_map[s.ip][1]:
+            print(f"{s.hostname:<45} {s.ip:<18} {'N/A':<12} {'N/A':<12} {'N/A':<12}")
+    
+    # Creds without cloud servers
+    creds_only = set(creds_map.keys()) - {s.ip for s in servers}
+    for ip in sorted(creds_only):
+        print(f"{'(not in cloud)':<45} {ip:<18} {'N/A':<12} {'N/A':<12} {'N/A':<12}")
+    
+    print("=" * 105)
+    total_remote_gb = total_remote_bytes / (1024**3)
+    total_local_gb = total_local_bytes / (1024**3)
+    total_completion_pct = (total_local_bytes / total_remote_bytes * 100) if total_remote_bytes > 0 else 0
+    print(f"{'TOTALS:':<45} {'':18} {total_remote_gb:>10.2f}GB {total_local_gb:>10.2f}GB {total_completion_pct:>10.1f}%")
+
+
+@app.command()
+def backup(
+    paths: List[str] = typer.Option(DEFAULT_PATHS, help="Source paths on servers", show_default=True),
+    dest: Optional[Path] = typer.Option(None, help="Local destination root"),
+    account: str = typer.Option(DEFAULT_ACCOUNT, help="Cherry account profile"),
+    creds_file: Optional[Path] = typer.Option(DEFAULT_CREDS_FILE, help="CSV file with IP,user,password per server"),
+    ssh_key: Optional[Path] = typer.Option(None, help="SSH private key for servers (ignored if creds_file used)"),
+    concurrency: Optional[int] = typer.Option(None, help="Parallel servers; auto if omitted"),
+    dry_run: bool = typer.Option(False, help="Preview without copying"),
+):
+    token = _read_cherry_token(account)
+    if not token:
+        print("[red]No Cherry token found. Set CHERRY_AUTH_TOKEN or ~/.cherry/config[/red]")
+        raise typer.Exit(1)
+
+    dest_root = dest if dest else _dest_root()
+    if not dest_root.exists():
+        default_hint = Path("/Volumes").glob("*/zzRADIO-DL-fromCherryServers-ONLYCOPY")
+        suggested = next(default_hint, None)
+        suggested_path = suggested if suggested else Path.home() / "zzRADIO-DL-fromCherryServers-ONLYCOPY"
+        print(f"[red]Destination root does not exist: {dest_root}[/red]")
+        print(f"[red]Create this folder first: {suggested_path}[/red]")
+        print(f"[red]Or specify an existing path with --dest[/red]")
+        raise typer.Exit(1)
+
+    servers = discover_servers(token)
+    if not servers:
+        print("[yellow]No servers found[/yellow]")
+        raise typer.Exit(0)
+
+    # Ensure creds are up to date (append-only)
+    if creds_file:
+        total = _merge_update_creds(Path.home() / "Documents", creds_file)
+        print(f"Creds merged (total {total})")
+    
+    # Load credentials mapping
+    creds_map = _load_creds(creds_file) if creds_file else {}
+    if creds_file and creds_file.exists():
+        print(f"Loaded credentials for {len(creds_map)} servers from {creds_file}")
+    
+    # Load size/backup status and sort servers by size (smallest first)
+    status = _load_status()
+    status_servers = status.get("servers", {})
+    def _server_sort_key(s: Server):
+        info = status_servers.get(s.ip, {})
+        sz = info.get("remote_size_bytes")
+        return sz if isinstance(sz, int) else float("inf")
+    servers = sorted(servers, key=_server_sort_key)
+    
+    auto_conc = 1
+    workers = concurrency or auto_conc
+
+    print(f"Destination root: {dest_root}")
+    print(f"Servers discovered: {len(servers)}")
+
+    if dry_run:
+        for s in servers:
+            for p in paths:
+                print(f"DRY-RUN: rsync -a {s.hostname}:{p} -> {dest_root / s.hostname}")
+        raise typer.Exit(0)
+
+    progress = Progress(
+        SpinnerColumn(),
+        "[progress.description]{task.description}",
+        BarColumn(),
+        TimeRemainingColumn(),
+        transient=False,
+    )
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    errors = []
+    per_server_results = []  # (hostname, ip, result, error)
+    with progress:
+        task = progress.add_task("Backing up servers", total=len(servers))
+        def work(s: Server):
+            try:
+                # Match server by IP to get credentials
+                user = 'root'
+                password = None
+                if s.ip in creds_map:
+                    user, password = creds_map[s.ip]
+                
+                for p in paths:
+                    src = f"{user}@{s.ip}:{p.rstrip('/')}/"
+                    rsync_copy(src, dest_root / s.hostname / Path(p).name, ssh_key=ssh_key if not password else None, password=password)
+                per_server_results.append((s.hostname, s.ip, "success", None))
+                progress.advance(task)
+            except Exception as e:
+                msg = str(e)
+                errors.append((s.hostname, msg))
+                per_server_results.append((s.hostname, s.ip, "error", msg))
+                progress.advance(task)
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = [ex.submit(work, s) for s in servers]
+            for _ in as_completed(futs):
+                pass
+    
+    # Update status with backup results
+    status = _load_status()
+    status_servers = status.get("servers", {})
+    now = datetime.utcnow().isoformat() + "Z"
+    for hostname, ip, result, err in per_server_results:
+        entry = status_servers.get(ip, {})
+        entry["hostname"] = hostname
+        entry["last_backup_at"] = now
+        entry["last_backup_status"] = result
+        if err:
+            entry["last_error"] = err
+        status_servers[ip] = entry
+    status["servers"] = status_servers
+    _save_status(status)
+    
+    if errors:
+        print("[yellow]Errors occurred:[/yellow]")
+        for host, err in errors:
+            print(f"  {host}: {err}")
+    else:
+        print("[green]Done[/green]")
+
+
+if __name__ == "__main__":
+    app()

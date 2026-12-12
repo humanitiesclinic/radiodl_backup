@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+
+RUN apt update && apt install -y rclone sshpass
+
+WORKDIR /app
+COPY . /app
+
+RUN pip install --break-system-packages typer rich requests
+
+CMD ["python", "src/radiodl_backup_to_backblaze.py", "backup", "--include", "854742", "--include", "899928", "--include", "875394", "--account", "channelupchannelup@gmail.com"]

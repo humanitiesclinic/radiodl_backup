@@ -1,0 +1,46 @@
+name: radiodl backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'
+
+jobs:
+  service1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service1
+        run: |
+          docker build -f Dockerfile.service1 -t radiodl-service1 .
+          docker run --env CHERRY_AUTH_TOKEN=${{ secrets.CHERRY_AUTH_TOKEN }} radiodl-service1
+        env:
+          CHERRY_AUTH_TOKEN: ${{ secrets.CHERRY_AUTH_TOKEN }}
+
+  service2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service2
+        run: |
+          docker build -f Dockerfile.service2 -t radiodl-service2 .
+          docker run --env CHERRY_AUTH_TOKEN=${{ secrets.CHERRY_AUTH_TOKEN }} radiodl-service2
+        env:
+          CHERRY_AUTH_TOKEN: ${{ secrets.CHERRY_AUTH_TOKEN }}
+
+  service3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service3
+        run: |
+          docker build -f Dockerfile.service3 -t radiodl-service3 .
+          docker run --env CHERRY_AUTH_TOKEN=${{ secrets.CHERRY_AUTH_TOKEN }} radiodl-service3
+        env:
+          CHERRY_AUTH_TOKEN: ${{ secrets.CHERRY_AUTH_TOKEN }}

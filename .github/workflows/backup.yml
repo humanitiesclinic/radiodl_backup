@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+
   service0:
     runs-on: ubuntu-latest
     steps:
@@ -23,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service1
         run: docker build -f Dockerfile.service1 -t radiodl-service1 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service1
 
@@ -30,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service2
         run: docker build -f Dockerfile.service2 -t radiodl-service2 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service2
 
@@ -37,6 +42,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service3
         run: docker build -f Dockerfile.service3 -t radiodl-service3 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service3
 
@@ -44,6 +51,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service4
         run: docker build -f Dockerfile.service4 -t radiodl-service4 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service4
 
@@ -51,6 +60,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service5
         run: docker build -f Dockerfile.service5 -t radiodl-service5 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service5
 
@@ -58,6 +69,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service6
         run: docker build -f Dockerfile.service6 -t radiodl-service6 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service6
 
@@ -65,6 +78,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service7
         run: docker build -f Dockerfile.service7 -t radiodl-service7 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service7
 
@@ -72,6 +87,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service8
         run: docker build -f Dockerfile.service8 -t radiodl-service8 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service8
 
@@ -79,6 +96,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service9
         run: docker build -f Dockerfile.service9 -t radiodl-service9 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service9
 
@@ -86,6 +105,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service10
         run: docker build -f Dockerfile.service10 -t radiodl-service10 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service10
 
@@ -93,6 +114,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service11
         run: docker build -f Dockerfile.service11 -t radiodl-service11 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service11
 
@@ -100,6 +123,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service12
         run: docker build -f Dockerfile.service12 -t radiodl-service12 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service12
 
@@ -107,6 +132,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service13
         run: docker build -f Dockerfile.service13 -t radiodl-service13 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service13
 
@@ -114,6 +141,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service14
         run: docker build -f Dockerfile.service14 -t radiodl-service14 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service14
 
@@ -121,6 +150,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service15
         run: docker build -f Dockerfile.service15 -t radiodl-service15 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service15
 
@@ -128,6 +159,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service16
         run: docker build -f Dockerfile.service16 -t radiodl-service16 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service16
 
@@ -135,6 +168,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service17
         run: docker build -f Dockerfile.service17 -t radiodl-service17 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service17
 
@@ -142,6 +177,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service18
         run: docker build -f Dockerfile.service18 -t radiodl-service18 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service18
 
@@ -149,5 +186,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
       - name: Run service19
         run: docker build -f Dockerfile.service19 -t radiodl-service19 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service19
+
+  service20:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service20
+        run: docker build -f Dockerfile.service20 -t radiodl-service20 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service20
+
+  service21:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service21
+        run: docker build -f Dockerfile.service21 -t radiodl-service21 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service21
+
+  service22:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service22
+        run: docker build -f Dockerfile.service22 -t radiodl-service22 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service22
+
+  service23:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Run service23
+        run: docker build -f Dockerfile.service23 -t radiodl-service23 . && docker run -v $PWD/config.txt:/app/config.txt -v $PWD/.config/rclone:/root/.config/rclone radiodl-service23

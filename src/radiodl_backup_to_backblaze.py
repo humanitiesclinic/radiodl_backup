@@ -284,6 +284,7 @@ def backup(
     include: Optional[List[str]] = typer.Option(None, help="Include only these servers (hostname or IP, repeatable)"),
     only: Optional[List[str]] = typer.Option(None, help="Alias for --include"),
     exclude: Optional[List[str]] = typer.Option(None, help="Exclude these servers (hostname or IP, repeatable)"),
+    include_by_index_mod: Optional[str] = typer.Option(None, help="Include servers by index modulo (e.g. 0:20 = index 0 out of 20)"),
     verbose: bool = typer.Option(False, help="Show verbose rclone output"),
 ):
     token = _read_cherry_token(account)
@@ -300,8 +301,29 @@ def backup(
     include_list = include or only or []
     exclude_list = exclude or []
 
-    # Filter servers by include/exclude
-    if include_list or exclude_list:
+    # Filter servers by include/exclude or by index modulo
+    if include_by_index_mod:
+        # Parse M:N notation
+        try:
+            mod_index_str, mod_total_str = include_by_index_mod.split(":")
+            mod_index = int(mod_index_str)
+            mod_total = int(mod_total_str)
+            if mod_index < 0 or mod_index >= mod_total or mod_total <= 0:
+                raise ValueError(f"Invalid modulo range: {mod_index}:{mod_total}")
+        except (ValueError, IndexError) as e:
+            print(f"[red]Invalid --include-by-index-mod format. Use M:N (e.g., 0:20)[/red]")
+            raise typer.Exit(1)
+        
+        filtered_servers = []
+        for idx, s in enumerate(servers):
+            if idx % mod_total == mod_index:
+                filtered_servers.append(s)
+        servers = filtered_servers
+        print(f"Filtered by index modulo {mod_index}:{mod_total} to {len(servers)} server(s)")
+        if not servers:
+            print("[yellow]No servers match filter criteria[/yellow]")
+            raise typer.Exit(0)
+    elif include_list or exclude_list:
         filtered_servers = []
         for s in servers:
             # Check include filter (if specified, must match)

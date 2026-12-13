@@ -8,4 +8,4 @@ COPY .config/rclone/rclone.conf /root/.config/rclone/rclone.conf
 
 RUN mkdir -p /root/.config/rclone && pip install --break-system-packages typer rich requests
 
-CMD ["python", "src/radiodl_backup_to_backblaze.py", "backup", "--include-by-index-mod", "12:20"]
+CMD ["python", "src/radiodl_backup_to_backblaze.py", "backup", "--include-by-index-mod", "12:20", "--account", "channelupchannelup@gmail.com"]

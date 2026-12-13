@@ -117,8 +117,8 @@
       "last_backup_at": "2026-05-02T17:27:11.440970Z",
       "last_backup_status": "success",
       "last_error": "rsync failed: rsync failed with exit code 12",
-      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 64956399616,
       "remote_size_bytes": 99286787699
     },
     "5.199.166.147": {
@@ -161,8 +161,8 @@
       "last_backup_status": "error",
       "last_error": "rclone copy failed: rclone failed with exit code 1: 2026/12/10 00:37:38 Failed to create file system for \":sftp,host=5.199.166.20,user=root,pass=JQNUhvYY_A2eBVFjnl7pWN325Dluzkg5:/radiodl/\": NewFs: couldn't connect SSH: dial tcp 5.199.166.20:22: i/o timeout\n",
       "last_size_bytes": 37173331390,
-      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 37173379072,
       "remote_size_bytes": 37173331390
     },
     "5.199.166.201": {
@@ -176,8 +176,8 @@
     },
     "5.199.166.205": {
       "hostname": "radiodl-20260412-presa2026",
-      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 72227045376,
       "remote_size_bytes": 78633615653
     },
     "5.199.166.22": {
@@ -195,9 +195,9 @@
       "last_backup_at": "2026-09-30T14:44:40.475919Z",
       "last_backup_status": "error",
       "last_error": "Command '['sshpass', '-p', 'rBeZ6hfy14qgfas', 'ssh', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', 'root@5.199.166.224', 'du -sb /radiodl 2>/dev/null || echo 0']' timed out after 60 seconds",
-      "last_size_checked_at": "2026-04-04T22:28:32.280673Z",
-      "local_size_bytes": 0,
-      "remote_size_bytes": 99307621824
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 99307663360,
+      "remote_size_bytes": 0
     },
     "5.199.166.231": {
       "hostname": "radiodl-sa2026post1",
@@ -230,8 +230,8 @@
       "last_backup_status": "success",
       "last_error": "rsync failed: rsync failed with exit code 12",
       "last_size_bytes": 37208203287,
-      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 37208236032,
       "remote_size_bytes": 37208203287
     },
     "5.199.166.61": {
@@ -267,9 +267,9 @@
     },
     "5.199.168.240": {
       "hostname": "radiodl-nr2026",
-      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
-      "local_size_bytes": 0,
-      "remote_size_bytes": 99425200815
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 82355945472,
+      "remote_size_bytes": 0
     },
     "5.199.173.45": {
       "hostname": "radiodl-20260919-ag2026",
@@ -337,8 +337,8 @@
       "last_backup_at": "2026-03-07T10:49:01.556150Z",
       "last_backup_status": "error",
       "last_error": "rsync failed: rsync failed with exit code 12",
-      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 89178767360,
       "remote_size_bytes": 99377226878
     },
     "84.32.22.13": {
@@ -371,8 +371,8 @@
       "last_backup_at": "2026-03-07T10:49:01.556150Z",
       "last_backup_status": "error",
       "last_error": "rsync failed: rsync failed with exit code 12",
-      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 78620561408,
       "remote_size_bytes": 78620531131
     },
     "84.32.22.154": {
@@ -398,8 +398,8 @@
       "last_backup_at": "2026-12-09T16:48:03.327511+00:00Z",
       "last_backup_status": "error",
       "last_error": "rclone copy failed: rclone failed with exit code 1: 2026/12/10 00:48:03 Failed to create file system for \":sftp,host=84.32.22.181,user=root,pass=kdAl_gbw3HQgLVmdjqooUCm7EIl_ljgPUWVivtnpfg:/radiodl/\": NewFs: couldn't connect SSH: dial tcp 84.32.22.181:22: i/o timeout\n",
-      "last_size_checked_at": "2026-10-07T10:30:33.901102Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 78500352000,
       "remote_size_bytes": 78500303963
     },
     "84.32.22.2": {
@@ -468,9 +468,15 @@
     },
     "84.32.22.47": {
       "hostname": "radiodl-yes933sunday-20260524",
-      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 16372510720,
       "remote_size_bytes": 16372475758
+    },
+    "84.32.22.50": {
+      "hostname": "radiodl-main",
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 0,
+      "remote_size_bytes": 59346174890
     },
     "84.32.22.53": {
       "hostname": "radiodl-20260403-wrongly0331-originally20251116-yes933",
@@ -505,9 +511,9 @@
       "hostname": "radiodl-20260622-mewd2026anniv",
       "last_backup_at": "2026-11-15T17:38:59.937197Z",
       "last_backup_status": "success",
-      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
-      "local_size_bytes": 0,
-      "remote_size_bytes": 0
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 37150957568,
+      "remote_size_bytes": 37150791212
     },
     "84.32.22.64": {
       "hostname": "radiodl-20251019",
@@ -567,14 +573,14 @@
     },
     "84.32.9.33": {
       "hostname": "radiodl-20260709-12-933djbdsncirclelineopenlast3stations",
-      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 99322650624,
       "remote_size_bytes": 99322578782
     },
     "84.32.9.96": {
       "hostname": "radiodl-nd2026",
-      "last_size_checked_at": "2026-12-07T16:24:12.590854Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:44:09.637717Z",
+      "local_size_bytes": 99465093120,
       "remote_size_bytes": 99465058818
     },
     "88.216.188.30": {
@@ -597,9 +603,9 @@
     },
     "88.216.208.16": {
       "hostname": "radiodl-sa2026prep-20260224",
-      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
-      "local_size_bytes": 0,
-      "remote_size_bytes": 0
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 63422152704,
+      "remote_size_bytes": 78610777249
     },
     "88.216.208.38": {
       "hostname": "radiodl-20260527-harirayahaji",
@@ -609,8 +615,8 @@
     },
     "88.216.208.4": {
       "hostname": "radiodl-mubd2026",
-      "last_size_checked_at": "2026-12-09T19:13:14.070343Z",
-      "local_size_bytes": 0,
+      "last_size_checked_at": "2026-12-13T20:42:46.519399Z",
+      "local_size_bytes": 73184260096,
       "remote_size_bytes": 78661597370
     },
     "88.216.208.84": {

@@ -2,6 +2,12 @@ name: radiodl backup
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 */4 * * *"
+
+concurrency:
+  group: radiodl-backup
+  cancel-in-progress: false
 
 jobs:
   service0:
